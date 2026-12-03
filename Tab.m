@@ -135,8 +135,12 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		else
 		{
 			[label release];
-			label = [[NSString stringWithString: @"Untitled"] retain];
+			label = [@"Untitled" copy];
 		}
+
+		// Modern macOS gives each view its own layer, so redrawing the tab bar
+		// no longer redraws the tabs inside it. Redraw this tab directly.
+		[self setNeedsDisplay: YES];
 	}
 }
 
@@ -150,6 +154,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	if (flag != selected)
 	{
 		selected = flag;
+		[self setNeedsDisplay: YES];
 	}
 }
 
@@ -230,8 +235,13 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #pragma mark -
 #pragma mark Drawing
 
-- (void) drawRect: (NSRect) rect
+- (void) drawRect: (NSRect) dirtyRect
 {
+	// Always lay out relative to the tab's own bounds. The rect AppKit passes in is
+	// only the area that needs repainting, which on modern macOS is often just part
+	// of the tab (e.g. when the tab is clipped by its superview).
+	NSRect rect = [self bounds];
+
 	[self drawTabInRect: rect];
 	[self drawCloseButtonInRect: [self rectForCloseButton]];
 	[self drawLabelInRect: NSMakeRect(rect.origin.x + 20, rect.origin.y, rect.size.width - 30, rect.size.height)];
