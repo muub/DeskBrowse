@@ -84,13 +84,10 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 
 - (void) setOutlineCell: (NSButtonCell*) newCell
 {
-	if (newCell != _outlineCell)
-	{
-		[newCell retain];
-		[_outlineCell release];
-		
-		_outlineCell = newCell;
-	}
+	// Originally replaced AppKit's private _outlineCell ivar to draw custom disclosure
+	// triangles. That ivar no longer exists, so this is a no-op and the standard
+	// triangles are used instead.
+	(void)newCell;
 }
 
 @end

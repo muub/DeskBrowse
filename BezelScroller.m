@@ -31,7 +31,8 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		[knobSlotFiller	setScalesWhenResized: NO];
 		[knobSlotBottom	setScalesWhenResized: NO];
 		
-		sFlags.arrowsLoc = NSScrollerArrowsNone;
+		// Was: sFlags.arrowsLoc = NSScrollerArrowsNone; (private ivar, removed from AppKit;
+		// modern scrollers have no arrows anyway)
 	}
 	
 	return self;
