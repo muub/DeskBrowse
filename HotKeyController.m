@@ -427,32 +427,32 @@ pascal OSStatus HotKeyHandler(EventHandlerCallRef nextHandler, EventRef theEvent
 {
 	BOOL stop = NO;
 	
+	// Ported from Carbon WaitNextEvent (removed from macOS) to the Cocoa event loop.
     while (!stop)
     {
-        EventRecord theEvent;
-		
-        if (WaitNextEvent(everyEvent, &theEvent, 0, NULL))
+        NSEvent* theEvent = [NSApp nextEventMatchingMask: NSEventMaskAny
+                                               untilDate: [NSDate distantFuture]
+                                                  inMode: NSDefaultRunLoopMode
+                                                 dequeue: YES];
+        switch ([theEvent type])
         {
-            switch (theEvent.what)
+            case NSEventTypeKeyDown:
+            case NSEventTypeKeyUp:
             {
-                case keyDown:
-                case keyUp:
-                case autoKey:
-                {
-                    UInt16       asciiKeyCode       = ((theEvent.message) >> 8)   & 0xFF;
-                    UInt16       virtualKeyCode     = ((theEvent.message) >> 8)   & 0xFF;
-                    UInt32       modifierKeyState   = ((theEvent.modifiers) >> 8) & 0xFF;
-					
-					[keysField setStringValue: [KeyStuff stringForKeyCode: virtualKeyCode modifiers: modifierKeyState]];
-                    NSLog(@"For key %d ('%c') the virtual keycode is: %d with modifiers: %d\n", asciiKeyCode, asciiKeyCode, virtualKeyCode, modifierKeyState);
-                }
-                break;
-                case mouseDown:
-                {
-                    stop = true;
-                }
-                break;
+                UInt16       virtualKeyCode     = [theEvent keyCode];
+                UInt32       modifierKeyState   = (UInt32)(([theEvent modifierFlags] >> 8) & 0xFF);
+
+				[keysField setStringValue: [KeyStuff stringForKeyCode: virtualKeyCode modifiers: modifierKeyState]];
+                NSLog(@"The virtual keycode is: %d with modifiers: %d\n", virtualKeyCode, modifierKeyState);
             }
+            break;
+            case NSEventTypeLeftMouseDown:
+            {
+                stop = YES;
+            }
+            break;
+            default:
+            break;
         }
     }
 }

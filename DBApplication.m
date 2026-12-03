@@ -60,7 +60,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	
 	if (type == NSLeftMouseDown)
 	{
-		[_delegate mouseDown: theEvent];
+		[(id)[self delegate] mouseDown: theEvent];
 	}
 	else if (type == NSKeyDown)
 	{
@@ -104,11 +104,11 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 			
 			if (character == NSRightArrowFunctionKey)
 			{
-				[_delegate keyCombinationPressed: kCommandShiftRightArrow];
+				[(id)[self delegate] keyCombinationPressed: kCommandShiftRightArrow];
 			}
 			else if (character == NSLeftArrowFunctionKey)
 			{
-				[_delegate keyCombinationPressed: kCommandShiftLeftArrow];
+				[(id)[self delegate] keyCombinationPressed: kCommandShiftLeftArrow];
 			}
 		}
 		else if (modifiers & NSCommandKeyMask)
@@ -117,11 +117,11 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 			
 			if (character == NSRightArrowFunctionKey)
 			{
-				[_delegate keyCombinationPressed: kCommandRightArrow];
+				[(id)[self delegate] keyCombinationPressed: kCommandRightArrow];
 			}
 			else if (character == NSLeftArrowFunctionKey)
 			{
-				[_delegate keyCombinationPressed: kCommandLeftArrow];
+				[(id)[self delegate] keyCombinationPressed: kCommandLeftArrow];
 			}
 		}
 	}

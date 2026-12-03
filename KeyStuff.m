@@ -24,14 +24,28 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 + (unichar) characterForKeyCode: (unsigned short) keyCode
 {
 	UInt32				character	= kNullCharCode;
-	
-	UInt32				state		= 0;
-	const void*			keyboardLayoutData;
-	KeyboardLayoutRef	currentKeyBoardLayout;
 
-	if(KLGetCurrentKeyboardLayout(&currentKeyBoardLayout) == noErr && KLGetKeyboardLayoutProperty(currentKeyBoardLayout, kKLKCHRData, &keyboardLayoutData) == noErr)
+	// Ported from the removed KLGetCurrentKeyboardLayout/KeyTranslate APIs to
+	// Text Input Sources + UCKeyTranslate.
+	TISInputSourceRef	inputSource	= TISCopyCurrentKeyboardLayoutInputSource();
+	CFDataRef			layoutData	= inputSource ? (CFDataRef)TISGetInputSourceProperty(inputSource, kTISPropertyUnicodeKeyLayoutData) : NULL;
+	UInt32				deadKeyState	= 0;
+	UniChar				chars[4];
+	UniCharCount		length		= 0;
+	OSStatus			status		= paramErr;
+
+	if(layoutData != NULL)
 	{
-		character = KeyTranslate(keyboardLayoutData, keyCode, &state);
+		status = UCKeyTranslate((const UCKeyboardLayout*)CFDataGetBytePtr(layoutData), keyCode, kUCKeyActionDisplay, 0, LMGetKbdType(), kUCKeyTranslateNoDeadKeysBit, &deadKeyState, 4, &length, chars);
+	}
+	if(inputSource != NULL)
+	{
+		CFRelease(inputSource);
+	}
+
+	if(status == noErr && length > 0)
+	{
+		character = chars[0];
 
 		switch(character)
 		{
