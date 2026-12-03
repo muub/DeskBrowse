@@ -32,7 +32,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 			
 			if(![self fileExistsAtPath: currentPath])
 			{
-				[self createDirectoryAtPath: currentPath attributes: nil];
+				[self createDirectoryAtPath: currentPath withIntermediateDirectories: NO attributes: nil error: NULL];
 				[[NSWorkspace sharedWorkspace] noteFileSystemChanged];
 			}
 		}

@@ -6,6 +6,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 
 
 #import "BezelOutlineView.h"
+#import "BezelTableView.h"
 
 
 @implementation BezelOutlineView
@@ -66,7 +67,8 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		
 		if (character == NSDeleteFunctionKey || character == 0x7F)
 		{
-			[[self delegate] tableViewDeleteKeyPressed: self];
+			if ([(id)[self delegate] respondsToSelector: @selector(tableViewDeleteKeyPressed:)])
+				[(id)[self delegate] tableViewDeleteKeyPressed: (NSTableView*)self];
 			handled = YES;
 		}
 	}

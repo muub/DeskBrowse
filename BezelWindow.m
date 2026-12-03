@@ -10,7 +10,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 @implementation BezelWindow
 
 
-- (id) initWithContentRect: (NSRect) contentRect styleMask: (unsigned int) aStyle backing: (NSBackingStoreType) bufferingType defer: (BOOL) flag
+- (id) initWithContentRect: (NSRect) contentRect styleMask: (NSWindowStyleMask) aStyle backing: (NSBackingStoreType) bufferingType defer: (BOOL) flag
 {
 	if (self = [super initWithContentRect: contentRect styleMask: NSBorderlessWindowMask backing: bufferingType defer: flag])
 	{

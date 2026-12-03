@@ -87,7 +87,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 
 - (UInt32) keyCode
 {
-	if(![[KeyStuff stringForKeyCode: iKeyCode] length] > 0)
+	if([[KeyStuff stringForKeyCode: iKeyCode] length] == 0)
 	{
 		iKeyCode = -1;
 	}
@@ -126,7 +126,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 
 - (UInt32) modifiers
 {
-	if(![[KeyStuff stringForModifiers: iModifiers] length] > 0)
+	if([[KeyStuff stringForModifiers: iModifiers] length] == 0)
 	{
 		iModifiers = 0;
 	}

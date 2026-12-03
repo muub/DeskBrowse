@@ -12,7 +12,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 @implementation LeveledWindow
 
 
-- (id) initWithContentRect: (NSRect) contentRect styleMask: (unsigned int) styleMask backing: (NSBackingStoreType) backingType defer: (BOOL) flag
+- (id) initWithContentRect: (NSRect) contentRect styleMask: (NSWindowStyleMask) styleMask backing: (NSBackingStoreType) backingType defer: (BOOL) flag
 {
 	if (self = [super initWithContentRect: contentRect styleMask: styleMask backing: backingType defer: flag])
 	{

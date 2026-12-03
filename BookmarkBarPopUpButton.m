@@ -5,6 +5,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 */
 
 #import "BookmarkBarPopUpButton.h"
+#import "BookmarkBar.h"
 
 #import "NSBezierPathRoundRects.h"
 #import "NSStringAdditions.h"
@@ -17,7 +18,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 {
 	if (self = [super initWithFrame: frameRect pullsDown: flag])
 	{
-		mText			= [[NSString stringWithString: @"More..."] retain];
+		mText			= [@"More..." copy];
 		mTextFont		= [[NSFont userFontOfSize: 11.0] retain];
 		mDefaultColor	= [[NSColor colorWithDeviceRed: 0.0 green: 0.0 blue: 0.0 alpha: 0.0] retain];
 	}
@@ -80,7 +81,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 {
 	[self removeAllItems];
 		
-	NSArray* menuItems = [[self superview] menuItemsForPopUpButton: self];
+	NSArray* menuItems = [(BookmarkBar*)[self superview] menuItemsForPopUpButton: self];
 	
 	if ([menuItems count] > 0)
 	{
@@ -90,7 +91,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		
 		while ((currentMenuItem = [menuItemEnumerator nextObject]) != nil)
 		{
-			[menu addItem: currentMenuItem];
+			[menu addItem: (NSMenuItem*)currentMenuItem];
 		}
 		
 		[self setMenu: menu];

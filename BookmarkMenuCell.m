@@ -211,14 +211,14 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	{
 		if (!mMouseOver || !mMouseDown)
 		{
-			[self mouseEntered: nil];
+			[self mouseEntered: [NSApp currentEvent]];
 		}
 	}
 	else
 	{
 		if (mMouseOver || mMouseDown)
 		{
-			[self mouseExited: nil];
+			[self mouseExited: [NSApp currentEvent]];
 		}
 	}
 }

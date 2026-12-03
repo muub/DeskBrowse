@@ -7,7 +7,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #import <Cocoa/Cocoa.h>
 
 
-@protocol BookmarkBarCell;
+#import "BookmarkBarCell.h"
 
 @interface BookmarkActionCell : NSActionCell <BookmarkBarCell>
 {

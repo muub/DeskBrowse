@@ -62,7 +62,7 @@
     // Make sure the target has that selector
     if( ![target respondsToSelector:selector] )
     {	
-        NSLog( @"\nThreadWorker reports: Target %@ does not respond to selector %@.", target, selector );
+        NSLog( @"\nThreadWorker reports: Target %@ does not respond to selector %@.", target, NSStringFromSelector(selector) );
         return nil;
     }   // end if: error
     

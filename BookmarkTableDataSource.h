@@ -22,7 +22,7 @@ extern NSString* const kBookmarkDragType;
 @end
 
 
-@interface BookmarkOutlineDataSource : NSObject
+@interface BookmarkOutlineDataSource : NSObject <NSOutlineViewDataSource>
 {
 @private
 	BookmarkController* mBookmarkController;

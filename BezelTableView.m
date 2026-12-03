@@ -121,7 +121,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	return newImage;
 }*/
 
-- (unsigned int) draggingSourceOperationMaskForLocal: (BOOL) isLocal
+- (NSDragOperation) draggingSourceOperationMaskForLocal: (BOOL) isLocal
 {
 	unsigned int operation = NSDragOperationNone;
 	

@@ -46,7 +46,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 @class StatusItemController;
 @class SymbolicHotKeyController;
 
-@interface DeskBrowseController : NSObject
+@interface DeskBrowseController : NSObject <NSApplicationDelegate, NSWindowDelegate, WebFrameLoadDelegate, WebUIDelegate, WebPolicyDelegate, WebDownloadDelegate>
 {
 	// main browser components
     IBOutlet SlideWindow			*slideWindow; // the main window

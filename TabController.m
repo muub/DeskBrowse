@@ -169,7 +169,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 						
 			[tab		removeFromSuperview];
 			[tabs		removeObjectAtIndex: indexOfTab]; // faster to removeObjectAtIndex: than removeObject:
-			[[[tabView	tabViewItemAtIndex: indexOfTab] view] stopLoading: self];
+			[(WebView*)[[tabView	tabViewItemAtIndex: indexOfTab] view] stopLoading: self];
 			[tabView	removeTabViewItem: [tabView tabViewItemAtIndex: indexOfTab]];
 			[tabView	selectTabViewItemAtIndex: indexOfTabToSelect];
 			[self		selectTab: [tabs objectAtIndex: indexOfTabToSelect] refresh: NO];
@@ -425,7 +425,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	}
 	
 	if (index != -1) {
-		WebView *wv = [[tabView tabViewItemAtIndex:index] view];
+		WebView *wv = (WebView*)[[tabView tabViewItemAtIndex:index] view];
 		[wv reload:self];
 	}
 }
@@ -434,7 +434,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	int i;
 	WebView *wv;
 	for (i=0; i<[tabs count]; i++) {
-		wv = [[tabView tabViewItemAtIndex:i] view];
+		wv = (WebView*)[[tabView tabViewItemAtIndex:i] view];
 		[wv reload:self];
 	}
 }

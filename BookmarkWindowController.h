@@ -21,13 +21,8 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 - (id) initWithWindowNibName: (NSString*) windowNibName bookmarkController: (BookmarkController*) controller;
 
 // Window
-- (IBAction) closeWindow: (id) sender;
 
-- (IBAction) openEditWindow: (id) sender;
-- (IBAction) closeEditWindow: (id) sender;
 
 // UI
-- (IBAction) remove: (id) sender;
-- (IBAction) load: (id) sender;
 
 @end

@@ -194,7 +194,7 @@ const float kDistanceBetweenBookmarks = 5;
 	{
 		NSRect cellFrame = [currentCell frame];
 		
-		if (NSMaxX(cellFrame) > maxRightEdge || point.x < NSMidX(cellFrame) && point.x > NSMidX(lastCellFrame))
+		if (NSMaxX(cellFrame) > maxRightEdge || (point.x < NSMidX(cellFrame) && point.x > NSMidX(lastCellFrame)))
 		{
 			returnIndex = currentCellIndex;
 			break;

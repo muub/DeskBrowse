@@ -5,6 +5,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 */
 
 #import "FindController.h"
+#import "DeskBrowseController.h"
 
 
 @implementation FindController
@@ -65,36 +66,30 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 														object:self];
 	// switch the finding control visibility 
 	if (![controller inWebspose]) {
-		switch (hidden) {
-			case YES:
-				hidden = NO;
-				[findLabel setHidden:NO];
-				[findField setHidden:NO];
-				[caseSensitive setHidden:NO];
-				[findField selectText:self];
-				break;
-			case NO:
-				hidden = YES;
-				[findLabel setHidden:YES];
-				[findField setHidden:YES];
-				[caseSensitive setHidden:YES];
-				break;
+		if (hidden) {
+			hidden = NO;
+			[findLabel setHidden:NO];
+			[findField setHidden:NO];
+			[caseSensitive setHidden:NO];
+			[findField selectText:self];
+		} else {
+			hidden = YES;
+			[findLabel setHidden:YES];
+			[findField setHidden:YES];
+			[caseSensitive setHidden:YES];
 		}
 	} else {
-		switch (wHidden) {
-			case YES:
-				wHidden = NO;
-				[websposeFindLabel setHidden:NO];
-				[websposeFindField setHidden:NO];
-				[webposeCaseSensitive setHidden:NO];
-				[websposeFindField selectText:self];
-				break;
-			case NO:
-				wHidden = YES;
-				[websposeFindLabel setHidden:YES];
-				[websposeFindField setHidden:YES];
-				[webposeCaseSensitive setHidden:YES];
-				break;
+		if (wHidden) {
+			wHidden = NO;
+			[websposeFindLabel setHidden:NO];
+			[websposeFindField setHidden:NO];
+			[webposeCaseSensitive setHidden:NO];
+			[websposeFindField selectText:self];
+		} else {
+			wHidden = YES;
+			[websposeFindLabel setHidden:YES];
+			[websposeFindField setHidden:YES];
+			[webposeCaseSensitive setHidden:YES];
 		}
 	}
 }

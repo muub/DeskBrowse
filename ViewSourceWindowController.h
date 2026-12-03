@@ -8,7 +8,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #import "ThreadWorker.h"
 
 
-@interface ViewSourceWindowController : NSWindowController {
+@interface ViewSourceWindowController : NSWindowController <NSTextStorageDelegate> {
 	IBOutlet	NSTextView	*sourceView;
 	IBOutlet NSProgressIndicator *status;
 	NSString *sourceCode;

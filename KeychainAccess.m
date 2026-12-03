@@ -71,8 +71,8 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		if (name != nil)
 		{
 			attributes[index].tag		= kSecServiceItemAttr;
-			attributes[index].length	= [name length];
-			attributes[index].data		= [name UTF8String];
+			attributes[index].length	= (UInt32)[name lengthOfBytesUsingEncoding: NSUTF8StringEncoding];
+			attributes[index].data		= (void*)[name UTF8String];
 			
 			index++;
 		}
@@ -80,8 +80,8 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		if (account != nil)
 		{
 			attributes[index].tag		= kSecAccountItemAttr;
-			attributes[index].length	= [account length];
-			attributes[index].data		= [account UTF8String];
+			attributes[index].length	= (UInt32)[account lengthOfBytesUsingEncoding: NSUTF8StringEncoding];
+			attributes[index].data		= (void*)[account UTF8String];
 			
 			index++;
 		}

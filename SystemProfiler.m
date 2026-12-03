@@ -29,7 +29,7 @@
 					data = (UInt8 *)CFDataGetBytePtr(propData);
 					if (data) {
 						i = 0;
-						s = data;
+						s = (char*)data;
 						t = firstPart;
 						while (i < bufSize) {
 							i++;

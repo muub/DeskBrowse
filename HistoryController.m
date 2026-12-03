@@ -195,7 +195,7 @@ NSString* nameOfHistoryFile = @"History.plist";
 
 - (void) loadSelected
 {
-	int selectedRow = [view selectedRow];
+	int selectedRow = [(HistoryView*)view selectedRow];
 
 	if(selectedRow > -1)
 	{
@@ -213,7 +213,7 @@ NSString* nameOfHistoryFile = @"History.plist";
 
 - (void) removeSelected
 {
-	int			selectedRow		= [view selectedRow] - 1;
+	int			selectedRow		= [(HistoryView*)view selectedRow] - 1;
 	NSArray*	itemsToRemove	= nil;
 	
 	if(selectedRow > -1)

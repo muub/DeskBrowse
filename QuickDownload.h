@@ -9,7 +9,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #import "URLFormatter.h"
 
 
-@interface QuickDownload : NSObject {
+@interface QuickDownload : NSObject <NSURLDownloadDelegate> {
 	IBOutlet NSMatrix *directoryMatrix;
 	IBOutlet NSButton *openButton;
 	IBOutlet NSButton *decodeButton;
