@@ -148,7 +148,7 @@ NSString* const kDefaultImageName	= @"DefaultLocationFieldIcon";
 
 #pragma mark -
 
-- (void) selectWithFrame: (NSRect) frame inView: (NSView*) controlView editor: (NSText*) editor delegate: (id) delegate start: (int) selStart length: (int) selLength
+- (void) selectWithFrame: (NSRect) frame inView: (NSView*) controlView editor: (NSText*) editor delegate: (id) delegate start: (NSInteger) selStart length: (NSInteger) selLength
 {
     [super selectWithFrame: [self textRectForFrame: frame] inView: controlView editor: editor delegate: delegate start: selStart length: selLength];
 }

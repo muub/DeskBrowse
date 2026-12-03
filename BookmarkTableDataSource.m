@@ -85,7 +85,7 @@ NSString* const kBookmarkDragType	= @"DBBookmarkDragType";
 }
 
 
-- (int) outlineView: (NSOutlineView*) outlineView numberOfChildrenOfItem: (id) item
+- (NSInteger) outlineView: (NSOutlineView*) outlineView numberOfChildrenOfItem: (id) item
 {
 	int numberOfChildren = 0;
 	
@@ -110,7 +110,7 @@ NSString* const kBookmarkDragType	= @"DBBookmarkDragType";
 }
 
 
-- (id) outlineView: (NSOutlineView*) outlineView child: (int) index ofItem: (id) item
+- (id) outlineView: (NSOutlineView*) outlineView child: (NSInteger) index ofItem: (id) item
 {
 	id child = nil;
 	
@@ -174,21 +174,23 @@ NSString* const kBookmarkDragType	= @"DBBookmarkDragType";
 	return wroteToPasteboard;
 }
 
-- (NSDragOperation) outlineView: (NSOutlineView*) olv validateDrop: (id <NSDraggingInfo>) info proposedItem: (id) item proposedChildIndex: (int) index
+- (NSDragOperation) outlineView: (NSOutlineView*) olv validateDrop: (id <NSDraggingInfo>) info proposedItem: (id) item proposedChildIndex: (NSInteger) index
 {
 	NSDragOperation operation = NSDragOperationGeneric;
 	
 	return operation;
 }
 
-- (BOOL) outlineView: (NSOutlineView*) olv acceptDrop: (id <NSDraggingInfo>) info item: (id) item childIndex: (int) index
+- (BOOL) outlineView: (NSOutlineView*) olv acceptDrop: (id <NSDraggingInfo>) info item: (id) item childIndex: (NSInteger) index
 {
 	BOOL			acceptDrop		= NO;
 	
 	NSPasteboard*	draggingPboard	= [info draggingPasteboard];
 	NSDragOperation	draggingMask	= [info draggingSourceOperationMask];
 	
-	if (draggingMask == NSTableViewDropAbove)
+	// Was compared against NSTableViewDropAbove, which has the same value (1) as
+	// NSDragOperationCopy. Compare against the drag operation it actually matches.
+	if (draggingMask == NSDragOperationCopy)
 	{
 		NSDictionary*	bdict		= [draggingPboard propertyListForType: kBookmarkDragType];
 		Bookmark*		newBookmark = [[Bookmark alloc] initWithDictionary: bdict];
@@ -199,7 +201,7 @@ NSString* const kBookmarkDragType	= @"DBBookmarkDragType";
 			Bookmark* bookmark	= [mDraggingBookmarks objectAtIndex: i];
 			Bookmark* copy		= [(Bookmark*)bookmark copy];
 			//NSLog(@"%@", [bookmark class]);
-			NSLog(@"%i", [mDraggingBookmarks count]);
+			NSLog(@"%lu", (unsigned long)[mDraggingBookmarks count]);
 			NSLog(@"%@ vs %@", bookmark, copy);
 			[item addBookmark: copy];
 		}

@@ -419,7 +419,7 @@ int oppositeBoolInt(int bi) {
 - (void) setLevel: (int) newLevel
 {
 	[[self window]			setLevel: newLevel];
-	[changePasswordWindow	setLevel: newLevel];
+	[(NSWindow*)changePasswordWindow	setLevel: newLevel];
 }
 
 - (IBAction) changeDownloadLocation: (id) sender

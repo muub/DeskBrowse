@@ -12,7 +12,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 @class BookmarkTableDataSource;
 
 
-@interface BookmarkEditWindowController : NSWindowController
+@interface BookmarkEditWindowController : NSWindowController <NSOutlineViewDelegate>
 {
 	BookmarkController*			mBookmarkController;
 	BookmarkOutlineDataSource*	mOutlineDataSource;

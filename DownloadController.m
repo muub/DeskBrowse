@@ -271,7 +271,7 @@ NSString* downloadFileWrapperExtension		= @"download";
 	fileWrapperPath		= [fileManager uniqueFilePath: fileWrapperPath];
 	finalDestination	= [fileWrapperPath stringByAppendingPathComponent: fileName];
 	
-	[fileManager createDirectoryAtPath: fileWrapperPath attributes: nil];
+	[fileManager createDirectoryAtPath: fileWrapperPath withIntermediateDirectories: NO attributes: nil error: NULL];
 	
 	NSFileWrapper*  fileWrapper = [[NSFileWrapper alloc] initWithPath: fileWrapperPath];
 	
@@ -306,7 +306,7 @@ NSString* downloadFileWrapperExtension		= @"download";
 	//
 }
 
-- (void) download: (NSURLDownload*) download didReceiveDataOfLength: (unsigned) length
+- (void) download: (NSURLDownload*) download didReceiveDataOfLength: (NSUInteger) length
 {
 	DownloadObject*	object = [self objectWithDownload: download];
 	

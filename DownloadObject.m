@@ -244,7 +244,7 @@ NSString* kFinishedString	= @"Finished";
 		}
 		else
 		{
-			stringStatus = [NSString stringWithFormat: @"?%"];
+			stringStatus = [NSString stringWithFormat: @"?%%"];
 		}
 	}
 	else

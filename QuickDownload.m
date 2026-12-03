@@ -120,7 +120,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
     }
 }
 
-- (void)download:(NSURLDownload *)theDownload didReceiveDataOfLength:(unsigned)length
+- (void)download:(NSURLDownload *)theDownload didReceiveDataOfLength:(NSUInteger)length
 {
     if (expectedContentLength > 0) {
         receivedContentLength += length;
@@ -157,7 +157,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 									  defaultButton:@"OK"
 									alternateButton:nil
 										otherButton:nil
-						  informativeTextWithFormat:[errorDescription capitalizedString]];
+						  informativeTextWithFormat:@"%@", [errorDescription capitalizedString]];
 	[failed runModal];
 	[URLField selectText:self];
 }

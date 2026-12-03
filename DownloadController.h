@@ -15,7 +15,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 @class NSFileManagerSGSAdditions;
 
 
-@interface DownloadController : NSWindowController
+@interface DownloadController : NSWindowController <NSURLDownloadDelegate>
 {
 	IBOutlet NSTableView*	mDownloadTableView;
 	

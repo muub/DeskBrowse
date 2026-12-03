@@ -232,6 +232,7 @@ extern char CGSSetSymbolicHotKeyEnabled(int32_t key, unsigned char enabled);
 			case SymbolicHotKeyTypeShowDesktopSlow:			symbolicHotKey = kCGSWindowVousShowDesktopSlowHotKey;	break;
 			case SymbolicHotKeyTypeShowDashboard:			symbolicHotKey = kCGSWindowVousShowDashboardHotKey;		break;
 			case SymbolicHotKeyTypeShowDashboardSlow:		symbolicHotKey = kCGSWindowVousShowDashboardSlowHotKey;	break;
+			case SymbolicHotKeyTypeInvalid:	break;
 		}
 	}
 	

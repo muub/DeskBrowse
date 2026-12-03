@@ -218,7 +218,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 		
 		selectedRow			= ceil(clickPointY / rowHeight);
 		
-		if (selectedRow > [delegate numberOfRows] || [delegate isDateAtIndex: selectedRow - 1])
+		if (selectedRow > [(HistoryController*)delegate numberOfRows] || [delegate isDateAtIndex: selectedRow - 1])
 		{
 			selectedRow	= -1;
 		}
@@ -266,7 +266,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 	{
 		[self updateSelectedRow];
 		
-		float newHeight = ([delegate numberOfRows] * rowHeight);
+		float newHeight = ([(HistoryController*)delegate numberOfRows] * rowHeight);
 		
 		if ([[self enclosingScrollView] frame].size.height > newHeight)
 		{
@@ -290,7 +290,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 
 - (void) updateSelectedRow
 {
-	int numberOfRows = [delegate numberOfRows];
+	int numberOfRows = [(HistoryController*)delegate numberOfRows];
 	
 	if(selectedRow > numberOfRows - 1 || [delegate isDateAtIndex: selectedRow - 1])
 	{

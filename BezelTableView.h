@@ -18,6 +18,9 @@ static float kDragImageAlpha = 0.55f;
 
 }
 
-- (void)tableViewDeleteKeyPressed:(NSTableView *)tableView;
+@end
 
+// Optional method the delegate of a BezelTableView or BezelOutlineView can implement.
+@interface NSObject (BezelTableViewDelegate)
+- (void)tableViewDeleteKeyPressed:(NSTableView *)tableView;
 @end

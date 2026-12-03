@@ -12,7 +12,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #import "PlistUtils.h"
 
 
-@interface PreferenceController : NSWindowController
+@interface PreferenceController : NSWindowController <NSToolbarDelegate>
 {
 	IBOutlet id				showMenuBarAndDock;
 	IBOutlet id				showMenuExtra;

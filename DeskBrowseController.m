@@ -69,7 +69,7 @@ static NSString *strTemp = nil;
 	// set when someone requests them, these are the ones
 	// that they will receive.
 	
-	if (self = [DeskBrowseController class])
+	if (self == [DeskBrowseController class])
 	{
 		NSUserDefaults*			userDefaults	= [NSUserDefaults standardUserDefaults];
 		NSBundle*				mainBundle		= [NSBundle mainBundle];
@@ -912,7 +912,7 @@ static NSString *strTemp = nil;
 					// TODO: replace " " with "+"
 					NSString *_args = [URLString substringFromIndex:spc.location + 1];
 					NSString *args = [_args stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-					url = [NSString stringWithFormat:@"http://www.wikipedia.com/search-redirect.php?search=%@&language=en&go=++%3E++&go=Go", args];
+					url = [NSString stringWithFormat:@"http://www.wikipedia.com/search-redirect.php?search=%@&language=en&go=++%%3E++&go=Go", args];
 				}
 				[self loadURLString:url];
 				return;
@@ -2091,7 +2091,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server has expired.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server has expired.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2106,7 +2106,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server has been signed by an unknown authority.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server has been signed by an unknown authority.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2121,7 +2121,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server is invalid.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server is invalid.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2149,7 +2149,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 			break;
 		default:
 		{
-/*			NSLog(@"error:%i", [error code]);
+/*			NSLog(@"error:%ld", (long)[error code]);
 			// some other error, show our fancy error page
 			if ([[[error localizedDescription] capitalizedString] rangeOfString:@"Frame Load Interrupted"].location == NSNotFound) {
 				[self showErrorPageForReason:[[error localizedDescription] capitalizedString] title:@"Error" webview:sender];
@@ -2204,7 +2204,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server has expired.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server has expired.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2219,7 +2219,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server has been signed by an unknown authority.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server has been signed by an unknown authority.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2234,7 +2234,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 								  defaultButton:@"Yes"
 								alternateButton:@"No"
 									otherButton:nil 
-					  informativeTextWithFormat:[NSString stringWithFormat:@"The certificate from this server is invalid.  Would you like to load the page anyway?", [url host]]];
+					  informativeTextWithFormat:@"%@", @"The certificate from this server is invalid.  Would you like to load the page anyway?"];
 			result = [msg runModal];
 			if (result == NSOKButton) {
 				[NSURLRequest setAllowsAnyHTTPSCertificate:YES forHost:[url host]];
@@ -2261,7 +2261,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 			[self showErrorPageForReason:@"The requested server could not be found." title:@"Error" webview:sender];
 			break;
 		default:
-			NSLog(@"error:%i", [error code]);
+			NSLog(@"error:%ld", (long)[error code]);
 			// some other error, show our fancy error page
 			if ([[[error localizedDescription] capitalizedString] rangeOfString:@"Frame Load Interrupted"].location == NSNotFound) {
 	//			[self showErrorPageForReason:[[error localizedDescription] capitalizedString] title:@"Error" webview:sender];
@@ -2472,7 +2472,7 @@ didStartProvisionalLoadForFrame:(WebFrame *)frame {
 
 //- (NSWindow *)downloadWindowForAuthenticationSheet:(WebDownload *)download {}
 
-- (void)webView:(WebView *)sender mouseDidMoveOverElement:(NSDictionary *)elementInfo modifierFlags:(unsigned int)modifierFlags
+- (void)webView:(WebView *)sender mouseDidMoveOverElement:(NSDictionary *)elementInfo modifierFlags:(NSUInteger)modifierFlags
 {
 	if(sender == currentWebView) // if this is the visible webview
 	{

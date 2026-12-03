@@ -7,7 +7,7 @@ The DeskBrowse source code is the legal property of its developers, Joel Levin a
 #import <Cocoa/Cocoa.h>
 
 #import	"HistoryView.h"
-#import "HistoryController.h";
+#import "HistoryController.h"
 
 
 @interface HistoryWindowController : NSWindowController
